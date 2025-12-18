@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vasculhar e Pintar — Página8 (FIEL) → Lista</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1a33; --muted:#a9b4d0; --text:#e9eeff;
+      --line:#223056; --hl:#cfe8ff; --hlText:#0b1220; --ok:#2dd4bf; --warn:#fbbf24;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{padding:16px 18px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,18,32,.92);backdrop-filter: blur(6px);z-index:10}
+    h1{margin:0;font-size:16px}
+    p{margin:6px 0 0;color:var(--muted);font-size:12px}
+    main{padding:16px 18px;max-width:1500px;margin:0 auto}
+    .grid{display:grid;gap:14px}
+    @media(min-width:1100px){.grid{grid-template-columns:1fr 1fr}}
+    .card{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.03)}
+    .card h2{margin:0 0 8px;font-size:14px}
+    .hint{margin:0 0 10px;color:var(--muted);font-size:12px}
+    textarea{
+      width:100%;min-height:240px;resize:vertical;
+      background:#071027;color:var(--text);
+      border:1px solid var(--line);border-radius:12px;
+      padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      font-size:12px;line-height:1.35;outline:none;
+    }
+    textarea:focus{border-color:rgba(122,167,255,.8);box-shadow:0 0 0 3px rgba(122,167,255,.15)}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
+    .field{display:flex;flex-direction:column;gap:6px}
+    label{font-size:12px;color:var(--muted)}
+    input[type="text"], input[type="number"]{
+      background:#071027;color:var(--text);
+      border:1px solid var(--line);border-radius:10px;
+      padding:8px 10px;font-size:12px;outline:none;min-width:120px;
+    }
+    input:focus{border-color:rgba(122,167,255,.8);box-shadow:0 0 0 3px rgba(122,167,255,.15)}
+    .checks{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+    .checks label{display:flex;gap:8px;align-items:center;color:var(--text);font-size:12px}
+    .btnbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    button{
+      background:linear-gradient(180deg, rgba(122,167,255,.95), rgba(83,130,255,.95));
+      color:#061026;border:0;border-radius:12px;
+      padding:10px 12px;font-weight:800;font-size:12px;cursor:pointer;
+    }
+    button.secondary{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:700}
+    .stats{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
+    .pill{border:1px solid var(--line);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02)}
+    .pill strong{color:var(--text)}
+    .ok{color:var(--ok)} .warn{color:var(--warn)}
+    .out{margin-top:14px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#071027;display:none}
+    .outheader{padding:10px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .badge{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--muted)}
+    table{width:100%;border-collapse:collapse}
+    th, td{border-bottom:1px solid rgba(34,48,86,.6);padding:8px 10px;font-size:12px;vertical-align:top}
+    th{position:sticky;top:0;background:#071027;color:var(--muted);text-align:left}
+    tr.match td{background:var(--hl);color:var(--hlText);border-bottom:1px solid rgba(11,18,32,.2)}
+    .small{font-size:11px;color:var(--muted);margin-top:6px}
+    .split{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:1100px){.split{grid-template-columns: 2fr 1fr}}
+    .mini{max-height:520px; overflow:auto;}
+    .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Vasculhar e Pintar — Página8 (FIEL) → Lista</h1>
+  <p>Cole os dados nos dois painéis e clique em “Vasculhar e Pintar”. O programa varre tudo e pinta a linha inteira da Lista quando achar correspondência (Número + Nome) em linhas “FIEL” da Página8.</p>
+</header>
+
+<main>
+  <div class="grid">
+    <section class="card">
+      <h2>1) Página8 (Critério)</h2>
+      <p class="hint">Cole aqui (pode ser só a coluna A ou a tabela inteira). O sistema vasculha a linha toda e procura “FIEL”, número e nome.</p>
+
+      <div class="row">
+        <div class="field">
+          <label>Texto de status</label>
+          <input id="statusTxt" type="text" value="FIEL" />
+        </div>
+        <div class="field">
+          <label>Mínimo de dígitos do número</label>
+          <input id="minDigits" type="number" value="3" min="1" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input id="cHasHeader" type="checkbox" checked /> Primeira linha é cabeçalho</label>
+        <label><input id="includeAmbos" type="checkbox" /> Considerar também “AMBOS”</label>
+        <label><input id="digitsOnly" type="checkbox" checked /> Número: manter só dígitos</label>
+        <label><input id="normalize" type="checkbox" checked /> Normalizar texto (maiusc./sem acento/trim)</label>
+      </div>
+
+      <textarea id="critText" placeholder="Cole aqui os dados da Página8 (Ctrl+V)"></textarea>
+      <div class="small">Dica: se sua numeração for curta (ex.: 2 dígitos), mude “Mínimo de dígitos do número” para 1 ou 2.</div>
+    </section>
+
+    <section class="card">
+      <h2>2) Lista (onde vai pintar)</h2>
+      <p class="hint">Cole aqui a tabela da lista. O sistema tenta usar Col A = Número e Col J = Nome, mas se não bater ele vasculha a linha inteira.</p>
+
+      <div class="row">
+        <div class="field">
+          <label>Coluna do Número (padrão A)</label>
+          <input id="lNumCol" type="text" value="A" />
+        </div>
+        <div class="field">
+          <label>Coluna do Nome (padrão J)</label>
+          <input id="lNomeCol" type="text" value="J" />
+        </div>
+        <div class="field">
+          <label>Mostrar até coluna</label>
+          <input id="showTo" type="text" value="Z" />
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input id="lHasHeader" type="checkbox" checked /> Primeira linha é cabeçalho</label>
+        <label><input id="forceRowScan" type="checkbox" checked /> Vasculhar a linha inteira (recomendado)</label>
+      </div>
+
+      <textarea id="listText" placeholder="Cole aqui os dados da Lista (Ctrl+V)"></textarea>
+
+      <div class="btnbar">
+        <button id="runBtn">Vasculhar e Pintar</button>
+        <button id="clearBtn" class="secondary">Limpar</button>
+      </div>
+
+      <div class="stats" id="stats"></div>
+    </section>
+  </div>
+
+  <div class="split">
+    <section class="out" id="outBox">
+      <div class="outheader">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <strong>Resultado (Lista pintada)</strong>
+          <span class="badge" id="matchBadge">0 linhas pintadas</span>
+          <span class="badge" id="rowBadge">0 linhas</span>
+        </div>
+        <div class="small">As linhas encontradas ficam em azul claro.</div>
+      </div>
+      <div class="mini">
+        <table id="outTable"></table>
+      </div>
+    </section>
+
+    <section class="out" id="debugBox">
+      <div class="outheader">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <strong>Debug (extração)</strong>
+          <span class="badge" id="critBadge">0 chaves</span>
+        </div>
+        <div class="small">Mostra o que foi extraído em cada linha.</div>
+      </div>
+      <div class="mini">
+        <table id="dbgTable"></table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  function colToIndex(col){
+    const s = String(col || '').trim().toUpperCase();
+    if(!s) return null;
+    let n = 0;
+    for(let i=0;i<s.length;i++){
+      const c = s.charCodeAt(i);
+      if(c < 65 || c > 90) return null;
+      n = n * 26 + (c - 64);
+    }
+    return n - 1;
+  }
+
+  function indexToCol(index){
+    let n = index + 1, s = '';
+    while(n > 0){
+      const r = (n - 1) % 26;
+      s = String.fromCharCode(65 + r) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  function detectDelimiter(text){
+    if (text.includes('\t')) return '\t';
+    const comma = (text.match(/,/g) || []).length;
+    const semi = (text.match(/;/g) || []).length;
+    return semi > comma ? ';' : ',';
+  }
+
+  function parseCSVLine(line, delim){
+    const out = [];
+    let cur = '', inQ = false;
+    for(let i=0;i<line.length;i++){
+      const ch = line[i];
+      if (ch === '"'){
+        if (inQ && line[i+1] === '"'){ cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === delim && !inQ){
+        out.push(cur); cur = '';
+      } else cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function parseTable(text){
+    const raw = String(text || '').replace(/\r/g,'').trim();
+    if(!raw) return [];
+    const delim = detectDelimiter(raw);
+    const lines = raw.split('\n').filter(l => l.trim().length>0);
+    return lines.map(line => delim === '\t' ? line.split('\t') : parseCSVLine(line, delim));
+  }
+
+  function stripDiacritics(s){
+    return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function normalizeText(s, enabled){
+    let out = String(s ?? '');
+    out = out.replace(/\s+/g,' ').trim();
+    if(enabled){
+      out = stripDiacritics(out).toUpperCase();
+    }
+    return out;
+  }
+
+  function extractBestNumber(text, minDigits){
+    const m = String(text || '').match(/\d+/g);
+    if(!m || !m.length) return '';
+    let best = '';
+    for(const cand of m){
+      if(cand.length < minDigits) continue;
+      if(cand.length > best.length) best = cand;
+    }
+    return best;
+  }
+
+  // Extrai "nome" removendo status e números; mantém letras/espaços
+  function extractName(text, statusWords, normalizeOn){
+    let s = normalizeText(text, normalizeOn);
+    for(const w of statusWords){
+      const esc = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      s = s.replace(new RegExp(`\\b${esc}\\b`, 'g'), ' ');
+    }
+    s = s.replace(/\d+/g, ' ');
+    s = s.replace(/[^A-ZÀ-Ü\s]/g, ' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    return s;
+  }
+
+  function keyOf(num, nome){
+    return `${num}|${nome}`;
+  }
+
+  function setStats(items){
+    const box = $('stats');
+    box.innerHTML = '';
+    for(const it of items){
+      const div = document.createElement('div');
+      div.className = 'pill';
+      div.innerHTML = `${it.label} <strong class="${it.cls||''}">${it.value}</strong>`;
+      box.appendChild(div);
+    }
+  }
+
+  function escapeHtml(s){
+    return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function buildTable(containerId, rows, matches, showToIdx, hasHeader){
+    const table = $(containerId);
+    table.innerHTML = '';
+
+    const headerRow = hasHeader ? rows[0] : null;
+    const bodyRows = hasHeader ? rows.slice(1) : rows;
+    const maxCols = Math.min(showToIdx + 1, Math.max(...rows.map(r => r.length), 1));
+
+    const thead = document.createElement('thead');
+    const trh = document.createElement('tr');
+    for(let c=0;c<maxCols;c++){
+      const th = document.createElement('th');
+      th.textContent = (headerRow && String(headerRow[c]||'').trim()) ? String(headerRow[c]).trim() : indexToCol(c);
+      trh.appendChild(th);
+    }
+    thead.appendChild(trh);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    bodyRows.forEach((r, i)=>{
+      const tr = document.createElement('tr');
+      if(matches && matches[i]) tr.classList.add('match');
+      for(let c=0;c<maxCols;c++){
+        const td = document.createElement('td');
+        td.innerHTML = escapeHtml(r[c] ?? '');
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  }
+
+  function buildDebugTable(debugRows){
+    const table = $('dbgTable');
+    table.innerHTML = '';
+    const thead = document.createElement('thead');
+    thead.innerHTML = `
+      <tr>
+        <th>#</th>
+        <th>Status OK</th>
+        <th>Número extraído</th>
+        <th>Nome extraído</th>
+        <th class="mono">Chave</th>
+      </tr>`;
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    debugRows.forEach((d, i)=>{
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${i+1}</td>
+        <td>${d.ok ? 'SIM' : ''}</td>
+        <td class="mono">${escapeHtml(d.num)}</td>
+        <td>${escapeHtml(d.nome)}</td>
+        <td class="mono">${escapeHtml(d.key)}</td>`;
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+  }
+
+  function run(){
+    const critRows = parseTable($('critText').value);
+    const listRows = parseTable($('listText').value);
+
+    const statusTxt = normalizeText($('statusTxt').value || 'FIEL', true);
+    const includeAmbos = $('includeAmbos').checked;
+    const digitsOnly = $('digitsOnly').checked;
+    const normalizeOn = $('normalize').checked;
+    const minDigits = Math.max(1, parseInt($('minDigits').value || '3', 10));
+
+    const cHasHeader = $('cHasHeader').checked;
+    const lHasHeader = $('lHasHeader').checked;
+
+    const lNumIdx = colToIndex($('lNumCol').value);
+    const lNomeIdx = colToIndex($('lNomeCol').value);
+    const showToIdx = colToIndex($('showTo').value);
+
+    const forceRowScan = $('forceRowScan').checked;
+
+    const errs = [];
+    if(!critRows.length) errs.push('Cole os dados da Página8.');
+    if(!listRows.length) errs.push('Cole os dados da Lista.');
+    if(showToIdx === null) errs.push('Coluna "Mostrar até" inválida (ex.: Z).');
+    if(errs.length){
+      setStats([{label:'Erro:', value: errs.join(' | '), cls:'warn'}]);
+      $('outBox').style.display = 'none';
+      $('debugBox').style.display = 'none';
+      return;
+    }
+
+    // 1) Monta SET de chaves válidas a partir da Página8 (varre a linha toda)
+    const statusWords = [statusTxt];
+    if(includeAmbos) statusWords.push('AMBOS');
+
+    const critData = cHasHeader ? critRows.slice(1) : critRows;
+
+    const okSet = new Set();
+    const debug = [];
+    let used = 0;
+
+    for(const r of critData){
+      const rowText = normalizeText(r.join(' '), normalizeOn);
+      const statusOk =
+        rowText.includes(statusTxt) ||
+        (includeAmbos && rowText.includes('AMBOS'));
+
+      if(!statusOk){
+        debug.push({ok:false,num:'',nome:'',key:''});
+        continue;
+      }
+
+      let num = extractBestNumber(rowText, minDigits);
+      if(digitsOnly) num = num.replace(/\D+/g,''); // já é dígito, mas mantém a intenção
+
+      const nome = extractName(rowText, statusWords, normalizeOn);
+
+      if(num && nome){
+        const key = keyOf(num, nome);
+        okSet.add(key);
+        used++;
+        debug.push({ok:true,num,nome,key});
+      } else {
+        debug.push({ok:false,num: num||'',nome: nome||'',key:''});
+      }
+    }
+
+    // 2) Varre a Lista e pinta quando (num+nome) existir no SET
+    const listData = lHasHeader ? listRows.slice(1) : listRows;
+
+    const matches = [];
+    let matchCount = 0;
+
+    for(const r of listData){
+      let num = '';
+      let nome = '';
+
+      // tenta pelas colunas A/J (se existirem)
+      if(lNumIdx !== null && r[lNumIdx] !== undefined) num = normalizeText(r[lNumIdx], normalizeOn);
+      if(lNomeIdx !== null && r[lNomeIdx] !== undefined) nome = normalizeText(r[lNomeIdx], normalizeOn);
+
+      // se forçar varredura, ou se não conseguiu extrair, varre a linha inteira
+      const rowText = normalizeText(r.join(' '), normalizeOn);
+      if(forceRowScan || !num) num = extractBestNumber(rowText, minDigits);
+      if(forceRowScan || !nome) nome = extractName(rowText, [], normalizeOn); // aqui não remove status
+
+      if(digitsOnly) num = String(num).replace(/\D+/g,'');
+
+      const key = (num && nome) ? keyOf(num, nome) : '';
+      const m = !!(key && okSet.has(key));
+
+      matches.push(m);
+      if(m) matchCount++;
+    }
+
+    // 3) Render
+    $('outBox').style.display = 'block';
+    $('debugBox').style.display = 'block';
+    $('matchBadge').textContent = `${matchCount} linhas pintadas`;
+    $('rowBadge').textContent = `${listData.length} linhas na lista`;
+    $('critBadge').textContent = `${okSet.size} chaves (Página8)`;
+
+    buildTable('outTable', listRows, matches, showToIdx, lHasHeader);
+    buildDebugTable(debug);
+
+    setStats([
+      {label:'Página8 (linhas lidas):', value: critData.length},
+      {label:'Página8 (linhas FIEL válidas):', value: used, cls:'ok'},
+      {label:'Chaves únicas (Página8):', value: okSet.size, cls:'ok'},
+      {label:'Lista (linhas lidas):', value: listData.length},
+      {label:'Linhas pintadas:', value: matchCount, cls: matchCount ? 'ok' : 'warn'}
+    ]);
+  }
+
+  function clearAll(){
+    $('critText').value = '';
+    $('listText').value = '';
+    $('outBox').style.display = 'none';
+    $('debugBox').style.display = 'none';
+    setStats([{label:'Pronto:', value:'Cole os dois painéis e clique em “Vasculhar e Pintar”.', cls:'ok'}]);
+  }
+
+  $('runBtn').addEventListener('click', run);
+  $('clearBtn').addEventListener('click', clearAll);
+  clearAll();
+</script>
+</body>
+</html>
